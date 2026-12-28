@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Bejarano Jimenez — Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Javier Bejarano Jimenez, Carnegie Mellon MISM-BIDA student: machine learning, software engineering and data projects.">
+<style>
+:root{--bg:#0f1420;--card:#182034;--text:#e8ecf4;--muted:#a7b0c2;--accent:#5cc8ff;--line:#2a3550}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+h1{font-size:2.2rem;margin:.2rem 0}h2{margin-top:2.5rem;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+a{color:var(--accent)} .sub{color:var(--muted);max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem}
+.card h3{margin:.1rem 0 .4rem}.card p{color:var(--muted);font-size:.95rem}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .55rem;font-size:.78rem;color:var(--muted);margin:.15rem .15rem .15rem 0}
+.arch{font-family:ui-monospace,monospace;font-size:.8rem;background:#101828;border:1px solid var(--line);border-radius:8px;padding:.6rem;white-space:pre-wrap;color:#c9d6ee}
+img.shot{width:100%;border-radius:8px;border:1px solid var(--line)}
+.links a{margin-right:.9rem;font-weight:600}
+footer{color:var(--muted);font-size:.85rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--line);padding:.3rem .6rem;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Javier Bejarano Jimenez</h1>
+<p class="sub">Master's student in Information Systems Management (Business Intelligence &amp; Data Analytics) at Carnegie Mellon University, expected December 2027, completing a B.S. in Computer Science and Mathematics at Allegheny College through the accelerated 3+2 program (also expected December 2027). I build machine-learning prototypes and software tools, and I care about honest evaluation: every result below links to its code, report or live demo.</p>
+<p class="links">
+<a href="https://github.com/jbejaran-bit">GitHub</a>
+<a href="https://www.linkedin.com/in/javier-bejarano-jimenez/">LinkedIn</a>
+</p>
+</header>
+
+<h2>Selected projects</h2>
+<div class="grid">
+
+<article class="card">
+<h3>OptiQC — Industrial defect detection on a CPU</h3>
+<img class="shot" src="https://raw.githubusercontent.com/jbejaran-bit/Object_Detector_For_Control_Quality_for_Factories/main/images/bottle_m16_heatmap_rank1.png" alt="Bottle inspection example showing where the detector found an anomaly">
+<p>Can visual inspection find defects with only ten reference images per category? This research prototype (CMPSC 580, Allegheny College) compares regions of a new image against a bank of features from normal examples, and measures what 8-bit FAISS IVF-PQ compression costs in detection quality.</p>
+<table>
+<tr><th>Measure</th><th>Baseline</th><th>8-bit FAISS IVF-PQ</th></tr>
+<tr><td>CPU retrieval time</td><td>658 ms</td><td>12.73 ms</td></tr>
+<tr><td>Index memory</td><td>450 MB</td><td>38 MB</td></tr>
+<tr><td>Image AUROC</td><td>0.933</td><td>0.779</td></tr>
+</table>
+<p>Retrieval was about 52× faster, but image AUROC fell by 0.154 — the trade-off is reported, not hidden.</p>
+<div class="arch">normal references → feature bank → region comparison → anomaly heatmap → threshold → mask + image score</div>
+<p><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">Computer vision</span></p>
+<p class="links"><a href="https://github.com/jbejaran-bit/Object_Detector_For_Control_Quality_for_Factories">Code</a><a href="https://github.com/jbejaran-bit/Object_Detector_For_Control_Quality_for_Factories/blob/main/docs/Javier_Bejarano_Research_Report.pdf.pdf">Research report (PDF)</a></p>
+</article>
+
+<article class="card">
+<h3>RallyCircle — Tennis meetups</h3>
+<p>A tennis-meetup web app built on DeepSpace with React and TypeScript. A serialized per-session command queue keeps RSVPs within capacity and promotes the next eligible player from the waitlist; there is OpenStreetMap court search, session chat, and a guest demo page with clearly labelled sample data that runs locally without an account. The US-expansion branch linked below is the version referenced on my résumé; it has since been merged into main without squashing, so its history is preserved.</p>
+<div class="arch">React + TypeScript UI → DeepSpace collaboration layer → serialized session commands (capacity + waitlist) → court finder (haversine distance, venue data) → Vitest / collaboration tests in CI</div>
+<p><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">DeepSpace</span></p>
+<p class="links"><a href="https://github.com/jbejaran-bit/rallycircle-deepspace">Code</a><a href="https://github.com/jbejaran-bit/rallycircle-deepspace/tree/feature/rallycircle-us-expansion-20261210">Résumé branch</a></p>
+</article>
+
+<article class="card">
+<h3>SafePhone — Android parental-controls prototype</h3>
+<p><strong>Lab prototype, not a product.</strong> A restricted child launcher plus a separate parent app that signs requests with a key in Android Keystore; the child app verifies authorization before applying any change. The two apps can exchange requests by QR code without a hosted service. Emergency access, accessibility and recovery still require physical-device testing; emulator tests cover the emergency-dialer fallback.</p>
+<div class="arch">parent app (Keystore signing) → QR / optional relay → child app (verify → restricted launcher, Device Owner checks)</div>
+<p><span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Security design</span></p>
+<p class="links"><a href="https://github.com/jbejaran-bit/Android-SafePhone">Code</a><a href="https://github.com/jbejaran-bit/Android-SafePhone/blob/main/TEST_RESULTS.md">Recorded test results</a><a href="https://github.com/jbejaran-bit/Android-SafePhone/blob/main/SECURITY.md">Security design</a></p>
+</article>
+
+<article class="card">
+<h3>Baseline · Tennis Racket Lab</h3>
+<p>Build, tune and compare tennis racket setups — estimating weight, balance and swingweight after adding mass — then record how they feel on court. Also includes a match log, training plans and a local video journal. No account needed; records stay in browser storage and video clips in IndexedDB.</p>
+<div class="arch">Next.js App Router + React + TypeScript → racket physics model (point-mass) → browser storage / IndexedDB → tests, typecheck and build in CI</div>
+<p><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span></p>
+<p class="links"><a href="https://tennis-app-phi.vercel.app/dashboard">Live demo</a><a href="https://github.com/jbejaran-bit/tennis_app">Code</a><a href="https://github.com/jbejaran-bit/tennis_app/blob/main/lib/baseline/racquet.ts">Racket model</a></p>
+</article>
+
+<article class="card">
+<h3>Does AI help us learn, or just finish?</h3>
+<p>A data story from <em>Telling Stories with Data</em> (94-870) at Carnegie Mellon: five experiments exploring how AI affects task performance and learning, with the proposal, storyboard/user research and feedback-driven redesign documented alongside.</p>
+<div class="arch">research proposal → storyboard + user research → five experiments → interactive data story (GitHub Pages)</div>
+<p><span class="tag">Data visualization</span><span class="tag">Experiment design</span></p>
+<p class="links"><a href="https://jbejaran-bit.github.io/Javier_Bejarano_Telling_Stories_with_Data/ai-learning-final.html">Read the data story</a><a href="https://github.com/jbejaran-bit/Javier_Bejarano_Telling_Stories_with_Data">Code</a></p>
+</article>
+
+<article class="card">
+<h3>Geometric Oil Tank Detector</h3>
+<img class="shot" src="https://raw.githubusercontent.com/javito350/Geometric-Oil-Tank-Detector/main/demo_result.png" alt="Oil tank detector inference output on satellite imagery">
+<p>Prototype Group Equivariant CNN (G-CNN) that encodes C<sub>8</sub> rotational symmetry directly into the network architecture to detect crude-oil storage tanks in satellite imagery. The repository README reports 97% validation accuracy for prototype v1 and CPU training to convergence in under 50 minutes. <em>Note: this repository lives under my earlier GitHub account, javito350.</em></p>
+<div class="arch">satellite imagery → e2cnn G-CNN (C8 equivariance) → tank detection → inference script with pretrained weights</div>
+<p><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">e2cnn</span><span class="tag">Geometric deep learning</span></p>
+<p class="links"><a href="https://github.com/javito350/Geometric-Oil-Tank-Detector">Code</a></p>
+</article>
+
+</div>
+
+<h2>About</h2>
+<p class="sub">My interests include data science, machine learning, software development, and building tools that solve real problems. Outside academics, I enjoy competitive tennis — which explains two of the projects above.</p>
+
+<footer>
+<p>Javier Bejarano Jimenez · Pittsburgh, PA · <a href="https://github.com/jbejaran-bit">github.com/jbejaran-bit</a> · <a href="https://www.linkedin.com/in/javier-bejarano-jimenez/">LinkedIn</a></p>
+<p>Project descriptions and numbers are taken from each repository's README/report; prototypes are labelled as prototypes.</p>
+</footer>
+</main>
+</body>
+</html>
