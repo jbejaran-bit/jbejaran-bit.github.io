@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Javier Bejarano Jimenez — Engineering Portfolio</title>
 <meta name="description" content="Portfolio of Javier Bejarano Jimenez, Carnegie Mellon MISM-BIDA student: machine learning, software engineering and data projects.">
+<link rel="canonical" href="https://jbejaran-bit.github.io/">
+<meta name="theme-color" content="#0f1420">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Javier Bejarano Jimenez — Engineering Portfolio">
+<meta property="og:description" content="Machine learning, software engineering and data projects by Javier Bejarano Jimenez, Carnegie Mellon MISM-BIDA student.">
+<meta property="og:url" content="https://jbejaran-bit.github.io/">
 <style>
 :root{--bg:#0f1420;--card:#182034;--text:#e8ecf4;--muted:#a7b0c2;--accent:#5cc8ff;--line:#2a3550}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
@@ -46,7 +52,7 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--line
 <tr><td>Index memory</td><td>450 MB</td><td>38 MB</td></tr>
 <tr><td>Image AUROC</td><td>0.933</td><td>0.779</td></tr>
 </table>
-<p>Retrieval was about 52× faster, but image AUROC fell by 0.154 — the trade-off is reported, not hidden.</p>
+<p>Retrieval was about 52× faster, but image AUROC fell by 0.154 — the trade-off is reported, not hidden. The 0.779 AUROC aggregates exactly from the five per-seed result CSVs in the repository; the baseline, latency and memory figures are from the original research report, and rerunning the evaluation needs the MVTec images and model weights, which are not in the repository.</p>
 <div class="arch">normal references → feature bank → region comparison → anomaly heatmap → threshold → mask + image score</div>
 <p><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">FAISS</span><span class="tag">Computer vision</span></p>
 <p class="links"><a href="https://github.com/jbejaran-bit/Object_Detector_For_Control_Quality_for_Factories">Code</a><a href="https://github.com/jbejaran-bit/Object_Detector_For_Control_Quality_for_Factories/blob/main/docs/Javier_Bejarano_Research_Report.pdf.pdf">Research report (PDF)</a></p>
@@ -78,19 +84,19 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--line
 
 <article class="card">
 <h3>Does AI help us learn, or just finish?</h3>
-<p>A data story from <em>Telling Stories with Data</em> (94-870) at Carnegie Mellon: five experiments exploring how AI affects task performance and learning, with the proposal, storyboard/user research and feedback-driven redesign documented alongside.</p>
-<div class="arch">research proposal → storyboard + user research → five experiments → interactive data story (GitHub Pages)</div>
+<p>A data story from <em>Telling Stories with Data</em> (94-870) at Carnegie Mellon, visualizing five published experiments on how AI affects task performance and learning — including Shen &amp; Tamkin, where the AI group finished more tasks (26/26 vs 22/26) but scored 15.4 percentage points lower on the quiz — with the proposal, storyboard/user research and feedback-driven redesign documented alongside.</p>
+<div class="arch">research proposal → storyboard + user research → five published experiments visualized → interactive data story (GitHub Pages)</div>
 <p><span class="tag">Data visualization</span><span class="tag">Experiment design</span></p>
 <p class="links"><a href="https://jbejaran-bit.github.io/Javier_Bejarano_Telling_Stories_with_Data/ai-learning-final.html">Read the data story</a><a href="https://github.com/jbejaran-bit/Javier_Bejarano_Telling_Stories_with_Data">Code</a></p>
 </article>
 
 <article class="card">
 <h3>Geometric Oil Tank Detector</h3>
-<img class="shot" src="https://raw.githubusercontent.com/javito350/Geometric-Oil-Tank-Detector/main/demo_result.png" alt="Oil tank detector inference output on satellite imagery">
-<p>Prototype Group Equivariant CNN (G-CNN) that encodes C<sub>8</sub> rotational symmetry directly into the network architecture to detect crude-oil storage tanks in satellite imagery. The repository README reports 97% validation accuracy for prototype v1 and CPU training to convergence in under 50 minutes. <em>Note: this repository lives under my earlier GitHub account, javito350.</em></p>
-<div class="arch">satellite imagery → e2cnn G-CNN (C8 equivariance) → tank detection → inference script with pretrained weights</div>
+<img class="shot" src="https://raw.githubusercontent.com/jbejaran-bit/Geometric-Oil-Tank-Detector/main/demo_result.png" alt="Oil tank detector inference output on satellite imagery">
+<p>Prototype Group Equivariant CNN (G-CNN) that encodes C<sub>8</sub> rotational symmetry directly into the network architecture to classify satellite image patches for crude-oil storage tanks. The repository README reports 97% validation accuracy for prototype v1 and CPU training to convergence in under 50 minutes (as reported in the README; not yet independently re-verified).</p>
+<div class="arch">satellite imagery → e2cnn G-CNN (C8 equivariance) → patch classification → inference script with pretrained weights</div>
 <p><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">e2cnn</span><span class="tag">Geometric deep learning</span></p>
-<p class="links"><a href="https://github.com/javito350/Geometric-Oil-Tank-Detector">Code</a></p>
+<p class="links"><a href="https://github.com/jbejaran-bit/Geometric-Oil-Tank-Detector">Code</a></p>
 </article>
 
 </div>
